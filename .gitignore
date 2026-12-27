@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+# raw corpora are never redistributed — see data/README_DATASETS.md
+data/raw/
+*.csv
+*.h5
+*.parquet
+!data/profiles/*.json
