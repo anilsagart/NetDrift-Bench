@@ -1,0 +1,4 @@
+NetDrift-Bench Axis X (NF-V2 pair) — protocol v0.2
+rf      F1_within 0.9623  F1_cross 0.4390  ΔX +0.5233
+knn     F1_within 0.9629  F1_cross 0.5431  ΔX +0.4198
+logreg  F1_within 0.9505  F1_cross 0.5514  ΔX +0.3991

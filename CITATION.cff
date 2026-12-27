@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "NetDrift-Bench: A Unified Benchmark for Temporal, Cross-Network, and Cross-Exporter Generalization in Machine Learning-Based Network Traffic Analysis"
+message: "If you use this benchmark, please cite the accompanying paper."
+type: software
+authors:
+  - family-names: "S"
+    given-names: "Venkatesan"
+    affiliation: "Adhiyamaan College of Engineering"
+  - family-names: "T"
+    given-names: "Anilsagar"
+    affiliation: "Visionet Systems"
+repository-code: "https://github.com/anilsagart/NetDrift-Bench"
+license: MIT
+version: "0.2"
+date-released: "2026-09-22"
+keywords:
+  - network intrusion detection
+  - encrypted traffic classification
+  - concept drift
+  - distribution shift
+  - benchmark
+  - evaluation methodology
+  - cross-exporter generalization

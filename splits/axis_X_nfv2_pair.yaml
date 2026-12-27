@@ -1,0 +1,18 @@
+# NetDrift-Bench frozen split — Axis X (cross-network), NF-V2 pair
+# Both datasets share an IDENTICAL measured 45-column NetFlow-v2 schema,
+# so transfer requires zero feature harmonization (verified 16 Aug 2026).
+axis: X
+task: nids_binary            # multiclass variant uses the `Attack` column with mapping table
+datasets:
+  A: NF-UNSW-NB15-v2         # UQ RDM bag fe6cb615..., SHA1-verified; benign 96.7%
+  B: NF-CSE-CIC-IDS2018-v2   # UQ RDM bag b3427ed8..., SHA1-verified; benign 88.0%
+directions:
+  - {train: A, test: B}
+  - {train: B, test: A}
+within_reference:            # F1_within measured on a held-out portion of the training dataset
+  split: stratified_holdout_20pct   # NF-V2 lacks timestamps -> temporal split impossible; disclose in H4 provenance
+hygiene:
+  dedup: exact_and_near_across_all_boundaries   # H1: first-pass sample showed 0.0 exact; full scan mandatory
+  drop_columns: [IPV4_SRC_ADDR, IPV4_DST_ADDR, L4_SRC_PORT, L4_DST_PORT]  # identifier shortcut guard
+  base_rates: preserved_no_rebalancing
+report: [f1_cross_AB, f1_cross_BA, delta_X, fpr_at_op]

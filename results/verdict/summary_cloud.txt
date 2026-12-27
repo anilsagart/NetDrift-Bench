@@ -1,0 +1,11 @@
+NetDrift-Bench verdict experiment — protocol v0.2
+V1 NF-UNSW-NB15-v2 rf      naive 0.9814 -> hygienic 0.9552  inflation +0.0262
+V1 NF-UNSW-NB15-v2 knn     naive 0.9704 -> hygienic 0.9441  inflation +0.0263
+V1 NF-UNSW-NB15-v2 logreg  naive 0.9422 -> hygienic 0.9303  inflation +0.0119
+V1 NF-CSE-CIC-IDS2018-v2 rf      naive 0.9858 -> hygienic 0.9621  inflation +0.0236
+V1 NF-CSE-CIC-IDS2018-v2 knn     naive 0.9876 -> hygienic 0.9719  inflation +0.0158
+V1 NF-CSE-CIC-IDS2018-v2 logreg  naive 0.9513 -> hygienic 0.9597  inflation -0.0084
+V2 disputed 'Attempted' flows: 1,180 of 209,995
+V2 CIC-IDS2017 rf      original-style 0.9990 vs corrected 0.9997  delta -0.0007
+V2 CIC-IDS2017 knn     original-style 0.9974 vs corrected 0.9981  delta -0.0007
+V2 CIC-IDS2017 logreg  original-style 0.9816 vs corrected 0.9859  delta -0.0043

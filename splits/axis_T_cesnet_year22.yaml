@@ -1,0 +1,20 @@
+# NetDrift-Bench frozen split — Axis T (temporal), CESNET-TLS-Year22
+# Protocol v0.2. DESIGN DECISION (from measured week-10 exporter change):
+# all Axis-T windows live INSIDE the post-change regime (W11+), otherwise
+# temporal drift is confounded with the exporter effect (reserved for Axis E).
+# Terminology per AnoShift (NEAR/FAR), adopted with citation.
+axis: T
+dataset: CESNET-TLS-Year22
+size_variant: S            # official benchmark variant; ORIG = extended results
+regime: post-week-10-only
+splits:
+  train:      [W-2022-11, W-2022-12, W-2022-13, W-2022-14, W-2022-15, W-2022-16, W-2022-17, W-2022-18]
+  val:        [W-2022-19, W-2022-20]
+  test_near:  [W-2022-21, W-2022-22, W-2022-23, W-2022-24, W-2022-25, W-2022-26, W-2022-27, W-2022-28]
+  test_far:   [W-2022-45, W-2022-46, W-2022-47, W-2022-48, W-2022-49, W-2022-51]
+  # W-2022-50 and W-2022-52 excluded: short weeks (monitoring outages, measured in profile)
+rules:
+  random_splits_forbidden: true          # H3; includes within-window shuffling (cf. MAWIFlow critique)
+  fit_transforms_on: [train, val]
+  class_filter: present_in_all_windows   # drop services absent from any window; report dropped list
+report: [macro_f1_near, macro_f1_far, delta_T, per_class_f1_distribution]

@@ -1,0 +1,32 @@
+{
+  "delta_E_natural_between_models": [
+    {
+      "a": "rf",
+      "b": "knn",
+      "statistic": 0.0,
+      "p_raw": 0.0625,
+      "mean_diff": 0.08649842809912317,
+      "p_holm": 0.1875,
+      "significant": false
+    },
+    {
+      "a": "rf",
+      "b": "logreg",
+      "statistic": 0.0,
+      "p_raw": 0.0625,
+      "mean_diff": 0.13828514401348385,
+      "p_holm": 0.125,
+      "significant": false
+    },
+    {
+      "a": "knn",
+      "b": "logreg",
+      "statistic": 0.0,
+      "p_raw": 0.0625,
+      "mean_diff": 0.05178671591436068,
+      "p_holm": 0.0625,
+      "significant": false
+    }
+  ],
+  "note": "Compares models, not the effect against zero. With 5 seeds the smallest two-sided p this test can return is 0.0625, so nothing here can reach 0.05."
+}

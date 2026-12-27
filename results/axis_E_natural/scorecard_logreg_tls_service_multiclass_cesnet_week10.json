@@ -1,0 +1,100 @@
+{
+  "model": "logreg",
+  "task": "tls_service_multiclass_cesnet_week10",
+  "protocol_version": "0.2",
+  "f1_iid": NaN,
+  "f1_iid_ci": [
+    NaN,
+    NaN
+  ],
+  "delta_T": NaN,
+  "delta_X": NaN,
+  "delta_E": 0.26732967529018287,
+  "tau_E": NaN,
+  "tpr_at_op": NaN,
+  "op_fpr": 0.001,
+  "base_rate_provenance": "sampled_with_policy(CESNET); 176 classes common to all six window sets; no rebalancing",
+  "train_seconds": 85.86232186659981,
+  "infer_seconds": NaN,
+  "hardware": "macOS-26.6.2-arm64-arm-64bit",
+  "extras": {
+    "experiment": "week-10 exporter change, matched control",
+    "definition": "delta_E_natural = drop(cross_regime) - drop(control); drop = F1(val) - F1(test)",
+    "train_cap": 300000,
+    "test_cap": 200000,
+    "knn_caps": [
+      100000,
+      50000
+    ],
+    "smoke": false,
+    "weeks": {
+      "cross_regime": {
+        "train": [
+          "W-2022-5",
+          "W-2022-6",
+          "W-2022-7",
+          "W-2022-8"
+        ],
+        "val": [
+          "W-2022-9"
+        ],
+        "test": [
+          "W-2022-11",
+          "W-2022-12",
+          "W-2022-13",
+          "W-2022-14"
+        ]
+      },
+      "control_within_regime": {
+        "train": [
+          "W-2022-11",
+          "W-2022-12",
+          "W-2022-13",
+          "W-2022-14"
+        ],
+        "val": [
+          "W-2022-15"
+        ],
+        "test": [
+          "W-2022-17",
+          "W-2022-18",
+          "W-2022-19",
+          "W-2022-20"
+        ]
+      }
+    },
+    "load_seconds": {
+      "cross_regime": 55.547482458998275,
+      "control_within_regime": 60.715294749999885
+    },
+    "detail": {
+      "cross_regime": {
+        "f1_val": 0.410091825954208,
+        "f1_val_std": 0.002372424357231489,
+        "f1_test": 0.13463618001852956,
+        "f1_test_std": 0.001083764136400951,
+        "drop": 0.27545564593567845,
+        "drop_std": 0.002484994155762182,
+        "train_s": 84.93474204140075
+      },
+      "control_within_regime": {
+        "f1_val": 0.3889995353110671,
+        "f1_val_std": 0.0018614504792565205,
+        "f1_test": 0.3808735646655714,
+        "f1_test_std": 0.001684338614559942,
+        "drop": 0.00812597064549575,
+        "drop_std": 0.0018292721567762628,
+        "train_s": 86.78990169179887
+      },
+      "delta_E_natural": 0.26732967529018287,
+      "delta_E_natural_std": 0.00254323951378996,
+      "delta_E_natural_per_seed": [
+        0.26462546953295524,
+        0.27007558935704945,
+        0.26731457443725154,
+        0.2643594321586336,
+        0.2702733109650243
+      ]
+    }
+  }
+}

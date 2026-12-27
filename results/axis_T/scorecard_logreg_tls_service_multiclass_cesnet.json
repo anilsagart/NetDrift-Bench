@@ -1,0 +1,37 @@
+{
+  "model": "logreg",
+  "task": "tls_service_multiclass_cesnet",
+  "protocol_version": "0.2",
+  "f1_iid": NaN,
+  "f1_iid_ci": [
+    NaN,
+    NaN
+  ],
+  "delta_T": 0.10062174114870004,
+  "delta_X": NaN,
+  "delta_E": NaN,
+  "tau_E": NaN,
+  "tpr_at_op": NaN,
+  "op_fpr": 0.001,
+  "base_rate_provenance": "sampled_with_policy(CESNET)",
+  "train_seconds": 107.56501531679969,
+  "infer_seconds": NaN,
+  "hardware": "macOS-26.3.1-arm64-arm-64bit",
+  "extras": {
+    "train_cap": 300000,
+    "test_cap": 200000,
+    "knn_caps": [
+      100000,
+      50000
+    ],
+    "smoke": false,
+    "detail": {
+      "f1_near": 0.36115270555211654,
+      "f1_near_std": 0.0023245030907519115,
+      "f1_far": 0.2605309644034165,
+      "f1_far_std": 0.002077252788662423,
+      "delta_T": 0.10062174114870004,
+      "train_s": 107.56501531679969
+    }
+  }
+}

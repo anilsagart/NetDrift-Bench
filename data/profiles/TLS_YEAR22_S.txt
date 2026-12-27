@@ -1,0 +1,10 @@
+Dataset: CESNET-TLS-Year22-S  (size=S)
+Weekly periods: 52
+Classes: {'n_apps': 169, 'imbalance_top1_share': 0.0369, 'min_class_count': 116}
+Features (14): ['PPI', 'BYTES', 'BYTES_REV', 'PACKETS', 'PACKETS_REV', 'DURATION', 'PPI_LEN', 'PPI_ROUNDTRIPS', 'PPI_DURATION', 'FLOW_ENDREASON_IDLE', 'FLOW_ENDREASON_ACTIVE', 'FLOW_ENDREASON_END', 'FLOW_ENDREASON_OTHER', 'APP']
+Week flow counts:
+  W-2022-1: 318,223
+  W-2022-2: 310,929
+  W-2022-3: 351,911
+  W-2022-4: 159,955
+NOTE: Short weeks (outages/boundaries): ['W-2022-4', 'W-2022-50', 'W-2022-52']

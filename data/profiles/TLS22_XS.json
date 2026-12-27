@@ -1,0 +1,113 @@
+{
+  "dataset": "CESNET-TLS22-XS",
+  "size_variant": "XS",
+  "bucket_url": "https://liberouter.org/datazoo/download?bucket=cesnet-tls22",
+  "time_periods": {
+    "W-2021-40": {
+      "n_days": 7,
+      "first": "20211004",
+      "last": "20211010"
+    },
+    "W-2021-41": {
+      "n_days": 7,
+      "first": "20211011",
+      "last": "20211017"
+    },
+    "20211004": {
+      "n_days": 1,
+      "first": "20211004",
+      "last": "20211004"
+    },
+    "20211005": {
+      "n_days": 1,
+      "first": "20211005",
+      "last": "20211005"
+    },
+    "20211006": {
+      "n_days": 1,
+      "first": "20211006",
+      "last": "20211006"
+    },
+    "20211007": {
+      "n_days": 1,
+      "first": "20211007",
+      "last": "20211007"
+    },
+    "20211008": {
+      "n_days": 1,
+      "first": "20211008",
+      "last": "20211008"
+    },
+    "20211009": {
+      "n_days": 1,
+      "first": "20211009",
+      "last": "20211009"
+    },
+    "20211010": {
+      "n_days": 1,
+      "first": "20211010",
+      "last": "20211010"
+    },
+    "20211011": {
+      "n_days": 1,
+      "first": "20211011",
+      "last": "20211011"
+    },
+    "20211012": {
+      "n_days": 1,
+      "first": "20211012",
+      "last": "20211012"
+    },
+    "20211013": {
+      "n_days": 1,
+      "first": "20211013",
+      "last": "20211013"
+    },
+    "20211014": {
+      "n_days": 1,
+      "first": "20211014",
+      "last": "20211014"
+    },
+    "20211015": {
+      "n_days": 1,
+      "first": "20211015",
+      "last": "20211015"
+    },
+    "20211016": {
+      "n_days": 1,
+      "first": "20211016",
+      "last": "20211016"
+    },
+    "20211017": {
+      "n_days": 1,
+      "first": "20211017",
+      "last": "20211017"
+    }
+  },
+  "weekly_periods": [
+    "W-2021-40",
+    "W-2021-41"
+  ],
+  "classes": {
+    "n_apps": 186,
+    "imbalance_top1_share": 0.0341,
+    "min_class_count": 319
+  },
+  "features": [
+    "PPI",
+    "BYTES",
+    "BYTES_REV",
+    "PACKETS",
+    "PACKETS_REV",
+    "DURATION",
+    "PPI_LEN",
+    "PPI_ROUNDTRIPS",
+    "PPI_DURATION",
+    "APP"
+  ],
+  "week_flow_counts": {
+    "W-2021-40": 5178304,
+    "W-2021-41": 4821187
+  },
+  "notes": []
+}

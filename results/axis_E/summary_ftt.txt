@@ -1,0 +1,1 @@
+ftt     F1_within(common) 0.9918  F1_cross 0.4756  ΔE +0.5162

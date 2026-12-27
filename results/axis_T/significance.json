@@ -1,0 +1,54 @@
+{
+  "near": [
+    {
+      "a": "rf",
+      "b": "knn",
+      "p_raw": 0.0625,
+      "mean_diff": 0.3091543737514594,
+      "p_holm": 0.1875,
+      "significant": false
+    },
+    {
+      "a": "rf",
+      "b": "logreg",
+      "p_raw": 0.0625,
+      "mean_diff": 0.4640125001015505,
+      "p_holm": 0.125,
+      "significant": false
+    },
+    {
+      "a": "knn",
+      "b": "logreg",
+      "p_raw": 0.0625,
+      "mean_diff": 0.1548581263500911,
+      "p_holm": 0.0625,
+      "significant": false
+    }
+  ],
+  "far": [
+    {
+      "a": "rf",
+      "b": "knn",
+      "p_raw": 0.0625,
+      "mean_diff": 0.2787377882536072,
+      "p_holm": 0.1875,
+      "significant": false
+    },
+    {
+      "a": "rf",
+      "b": "logreg",
+      "p_raw": 0.0625,
+      "mean_diff": 0.3825905134126194,
+      "p_holm": 0.125,
+      "significant": false
+    },
+    {
+      "a": "knn",
+      "b": "logreg",
+      "p_raw": 0.0625,
+      "mean_diff": 0.10385272515901223,
+      "p_holm": 0.0625,
+      "significant": false
+    }
+  ]
+}

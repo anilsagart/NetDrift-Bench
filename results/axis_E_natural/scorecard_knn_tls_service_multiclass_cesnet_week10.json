@@ -1,0 +1,100 @@
+{
+  "model": "knn",
+  "task": "tls_service_multiclass_cesnet_week10",
+  "protocol_version": "0.2",
+  "f1_iid": NaN,
+  "f1_iid_ci": [
+    NaN,
+    NaN
+  ],
+  "delta_T": NaN,
+  "delta_X": NaN,
+  "delta_E": 0.31911639120454355,
+  "tau_E": NaN,
+  "tpr_at_op": NaN,
+  "op_fpr": 0.001,
+  "base_rate_provenance": "sampled_with_policy(CESNET); 176 classes common to all six window sets; no rebalancing",
+  "train_seconds": 0.03441604990075575,
+  "infer_seconds": NaN,
+  "hardware": "macOS-26.6.2-arm64-arm-64bit",
+  "extras": {
+    "experiment": "week-10 exporter change, matched control",
+    "definition": "delta_E_natural = drop(cross_regime) - drop(control); drop = F1(val) - F1(test)",
+    "train_cap": 300000,
+    "test_cap": 200000,
+    "knn_caps": [
+      100000,
+      50000
+    ],
+    "smoke": false,
+    "weeks": {
+      "cross_regime": {
+        "train": [
+          "W-2022-5",
+          "W-2022-6",
+          "W-2022-7",
+          "W-2022-8"
+        ],
+        "val": [
+          "W-2022-9"
+        ],
+        "test": [
+          "W-2022-11",
+          "W-2022-12",
+          "W-2022-13",
+          "W-2022-14"
+        ]
+      },
+      "control_within_regime": {
+        "train": [
+          "W-2022-11",
+          "W-2022-12",
+          "W-2022-13",
+          "W-2022-14"
+        ],
+        "val": [
+          "W-2022-15"
+        ],
+        "test": [
+          "W-2022-17",
+          "W-2022-18",
+          "W-2022-19",
+          "W-2022-20"
+        ]
+      }
+    },
+    "load_seconds": {
+      "cross_regime": 55.547482458998275,
+      "control_within_regime": 60.715294749999885
+    },
+    "detail": {
+      "cross_regime": {
+        "f1_val": 0.5561790492522751,
+        "f1_val_std": 0.004228437945291285,
+        "f1_test": 0.23014558768187884,
+        "f1_test_std": 0.0036910674735148616,
+        "drop": 0.32603346157039625,
+        "drop_std": 0.007737776627753924,
+        "train_s": 0.03603931660181843
+      },
+      "control_within_regime": {
+        "f1_val": 0.5320222274949602,
+        "f1_val_std": 0.003512790961380557,
+        "f1_test": 0.5251051571291075,
+        "f1_test_std": 0.0028057452525281556,
+        "drop": 0.006917070365852651,
+        "drop_std": 0.0033342610353817655,
+        "train_s": 0.032792783199693074
+      },
+      "delta_E_natural": 0.31911639120454355,
+      "delta_E_natural_std": 0.008074796760406476,
+      "delta_E_natural_per_seed": [
+        0.32100086164467456,
+        0.31733847783822894,
+        0.32121796632385935,
+        0.3305112243986792,
+        0.3055134258172758
+      ]
+    }
+  }
+}

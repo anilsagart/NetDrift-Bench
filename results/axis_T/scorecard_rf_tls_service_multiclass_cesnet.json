@@ -1,0 +1,37 @@
+{
+  "model": "rf",
+  "task": "tls_service_multiclass_cesnet",
+  "protocol_version": "0.2",
+  "f1_iid": NaN,
+  "f1_iid_ci": [
+    NaN,
+    NaN
+  ],
+  "delta_T": 0.18204372783763112,
+  "delta_X": NaN,
+  "delta_E": NaN,
+  "tau_E": NaN,
+  "tpr_at_op": NaN,
+  "op_fpr": 0.001,
+  "base_rate_provenance": "sampled_with_policy(CESNET)",
+  "train_seconds": 21.99483676640084,
+  "infer_seconds": NaN,
+  "hardware": "macOS-26.3.1-arm64-arm-64bit",
+  "extras": {
+    "train_cap": 300000,
+    "test_cap": 200000,
+    "knn_caps": [
+      100000,
+      50000
+    ],
+    "smoke": false,
+    "detail": {
+      "f1_near": 0.825165205653667,
+      "f1_near_std": 0.00388650380352629,
+      "f1_far": 0.6431214778160359,
+      "f1_far_std": 0.0009554924434883847,
+      "delta_T": 0.18204372783763112,
+      "train_s": 21.99483676640084
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "model": "rf",
+  "task": "nids_binary_nfv2",
+  "protocol_version": "0.2",
+  "f1_iid": 0.9623258645568258,
+  "f1_iid_ci": [
+    NaN,
+    NaN
+  ],
+  "delta_T": NaN,
+  "delta_X": 0.5232832178272367,
+  "delta_E": NaN,
+  "tau_E": NaN,
+  "tpr_at_op": 0.0019890271097166134,
+  "op_fpr": 0.001,
+  "base_rate_provenance": "as_shipped_no_rebalancing",
+  "train_seconds": 35.58930082399993,
+  "infer_seconds": 1.4664887463000014,
+  "hardware": "Linux-6.18.5-fc-v20-x86_64-with-glibc2.39",
+  "extras": {
+    "max_rows_cap": 500000,
+    "knn_fit_cap": 100000,
+    "knn_test_cap": 50000,
+    "detail": {
+      "cross_AtoB": {
+        "f1_mean": 0.40939853548304994,
+        "f1_std": 0.014941054338147464,
+        "f1_ci_lastseed": [
+          0.38749803672614935,
+          0.3891340386670805
+        ],
+        "tpr_at_fpr0.001": 6.2307722263328e-05,
+        "train_s": 14.774437415000012,
+        "infer_s": 2.1574271689999476,
+        "n_test": 299103
+      },
+      "cross_BtoA": {
+        "f1_mean": 0.46868675797612813,
+        "f1_std": 0.0007010526521149512,
+        "f1_ci_lastseed": [
+          0.46759106649964277,
+          0.46894891454586424
+        ],
+        "tpr_at_fpr0.001": 0.0039157464971698985,
+        "train_s": 56.40416423299985,
+        "infer_s": 0.7755503236000549,
+        "n_test": 89739
+      },
+      "within_A": {
+        "f1_mean": 0.9585248911515774,
+        "f1_std": 0.0005600953879909466,
+        "n_test": 17948
+      },
+      "within_B": {
+        "f1_mean": 0.9661268379620742,
+        "f1_std": 0.00014034870782400144,
+        "n_test": 59821
+      }
+    }
+  }
+}

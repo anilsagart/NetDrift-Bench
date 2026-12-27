@@ -1,0 +1,7 @@
+Dataset: CESNET-TLS22-XS  (size=XS)
+Weekly periods: 2
+Classes: {'n_apps': 186, 'imbalance_top1_share': 0.0341, 'min_class_count': 319}
+Features (10): ['PPI', 'BYTES', 'BYTES_REV', 'PACKETS', 'PACKETS_REV', 'DURATION', 'PPI_LEN', 'PPI_ROUNDTRIPS', 'PPI_DURATION', 'APP']
+Week flow counts:
+  W-2021-40: 5,178,304
+  W-2021-41: 4,821,187

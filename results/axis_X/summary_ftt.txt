@@ -1,0 +1,1 @@
+ftt     F1_within 0.9640  F1_cross 0.4982  ΔX +0.4659

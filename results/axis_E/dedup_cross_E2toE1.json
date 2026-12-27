@@ -1,0 +1,8 @@
+{
+  "n_before": 806255,
+  "n_exact_dups_within": 147472,
+  "n_cross_boundary_dups": 0,
+  "n_after": 658783,
+  "boundary": "train/test",
+  "protocol_version": "0.2"
+}

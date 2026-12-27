@@ -1,0 +1,4 @@
+NetDrift-Bench Axis T (CESNET-TLS-Year22) — protocol v0.2
+rf      F1_NEAR 0.8252  F1_FAR 0.6431  ΔT +0.1820
+knn     F1_NEAR 0.5160  F1_FAR 0.3644  ΔT +0.1516
+logreg  F1_NEAR 0.3612  F1_FAR 0.2605  ΔT +0.1006

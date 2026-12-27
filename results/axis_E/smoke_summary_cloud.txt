@@ -1,0 +1,9 @@
+NetDrift-Bench Axis E (exporter pair, CSE-CIC-2018) — protocol v0.2
+ranking E1(CICFlowMeter): ['hgb', 'mlp', 'rf', 'knn', 'logreg']
+ranking E2(NetFlow-v2):  ['hgb', 'mlp', 'knn', 'rf', 'logreg']
+Kendall tau = 0.800
+rf      F1_within(common) 0.9949  F1_cross 0.4610  ΔE +0.5338
+knn     F1_within(common) 0.9945  F1_cross 0.4550  ΔE +0.5395
+logreg  F1_within(common) 0.8153  F1_cross 0.4566  ΔE +0.3587
+hgb     F1_within(common) 0.9919  F1_cross 0.3211  ΔE +0.6708
+mlp     F1_within(common) 0.9914  F1_cross 0.4354  ΔE +0.5559

@@ -1,0 +1,54 @@
+{
+  "cross_AtoB": [
+    {
+      "a": "rf",
+      "b": "knn",
+      "p_raw": 0.0625,
+      "mean_diff": -0.12950903613780895,
+      "p_holm": 0.1875,
+      "significant": false
+    },
+    {
+      "a": "rf",
+      "b": "logreg",
+      "p_raw": 0.0625,
+      "mean_diff": -0.1622681988215483,
+      "p_holm": 0.125,
+      "significant": false
+    },
+    {
+      "a": "knn",
+      "b": "logreg",
+      "p_raw": 0.0625,
+      "mean_diff": -0.03275916268373935,
+      "p_holm": 0.0625,
+      "significant": false
+    }
+  ],
+  "cross_BtoA": [
+    {
+      "a": "rf",
+      "b": "knn",
+      "p_raw": 0.0625,
+      "mean_diff": -0.07851792944130953,
+      "p_holm": 0.1875,
+      "significant": false
+    },
+    {
+      "a": "rf",
+      "b": "logreg",
+      "p_raw": 0.0625,
+      "mean_diff": -0.06236822314684065,
+      "p_holm": 0.125,
+      "significant": false
+    },
+    {
+      "a": "knn",
+      "b": "logreg",
+      "p_raw": 0.0625,
+      "mean_diff": 0.01614970629446888,
+      "p_holm": 0.0625,
+      "significant": false
+    }
+  ]
+}
