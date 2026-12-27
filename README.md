@@ -147,7 +147,8 @@ protocol version it declares.
 
 ## Citation
 
-See `CITATION.cff`. The manuscript is in `paper/`.
+See `CITATION.cff`. The manuscript is under review; this README will carry the DOI once
+it is published. The paper's supplementary material is in `docs/`.
 
 ## License
 
