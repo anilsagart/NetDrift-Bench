@@ -12,7 +12,11 @@ directions:
 within_reference:            # F1_within measured on a held-out portion of the training dataset
   split: stratified_holdout_20pct   # NF-V2 lacks timestamps -> temporal split impossible; disclose in H4 provenance
 hygiene:
-  dedup: exact_and_near_across_all_boundaries   # H1: first-pass sample showed 0.0 exact; full scan mandatory
+  dedup: exact_across_all_boundaries   # H1 as run: netdrift.hygiene.dedup_across removes EXACT
+                                       # feature-vector matches only. The near-duplicate pass is a
+                                       # documented v0.2 extension and was not enabled.
+                                       # Measured: 40.2% of the A->B sample and 82.1% of B->A were
+                                       # exact duplicates (results/axis_X/dedup_cross_*.json).
   drop_columns: [IPV4_SRC_ADDR, IPV4_DST_ADDR, L4_SRC_PORT, L4_DST_PORT]  # identifier shortcut guard
   base_rates: preserved_no_rebalancing
 report: [f1_cross_AB, f1_cross_BA, delta_X, fpr_at_op]

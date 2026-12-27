@@ -14,21 +14,30 @@ are enforced by code rather than by convention.
 | Axis | What is held constant | What changes | Measured on |
 |---|---|---|---|
 | **T** temporal | one network, one exporter | test window moves 2 → 8 months past training | CESNET-TLS-Year22 |
-| **X** cross-network | same period, identical feature schema | train on network A, test on network B | NF-V2 suite |
-| **E** cross-exporter | same traffic, same instant | two flow exporters over the same packets | CSE-CIC-IDS2018 |
+| **X** cross-network | identical feature schema (captures from different years) | train on network A, test on network B | NF-V2 suite |
+| **E** cross-exporter | same original capture, sampled separately, flows not matched | two flow exporters (exploratory) | CSE-CIC-IDS2018 |
 
-Axis E has no precedent in a published benchmark.
+No benchmark we found scores cross-exporter shift as an evaluation axis, though
+cross-exporter differences are reported elsewhere: Rharif et al. process the same packets
+with four exporters, and XeNIDS reports a drop between Zeek and nProbe versions of one
+dataset. Both are stronger evidence on that point than our own exploratory Axis E.
 
 ## Headline findings (full-run results in `results/`)
 
-- Cross-network macro-F1 falls from 0.96 to 0.44 (Δ_X up to **+0.52**); the best
-  within-network model becomes the worst across networks.
-- 172-class TLS classification loses **18 macro-F1 points** between a NEAR and a FAR
-  window inside one exporter regime — pure temporal drift.
-- Model ranking is unstable across flow exporters: **Kendall τ = 0.40**; the top model on
-  CICFlowMeter features ranks fourth on NetFlow-v2 features for the same traffic.
-- Duplicate contamination reaches **82%** of sampled flows in a widely used corpus — but
-  removing it moves scores by only 1–3 points, while distribution shift moves them by 30–55.
+- **An exporter change costs 27 to 41 macro-F1 points**, against 0.4 to 0.8 for ordinary
+  drift over the same gap. This is the week-10 natural experiment: a production exporter
+  changed mid-year on one network, so a drift-matched control isolates the pipeline effect.
+- Cross-network macro-F1 for random forest falls from 0.96 to 0.44 (Δ_X = **+0.52**), the
+  largest loss of the four models tested.
+- 179-class TLS classification loses **18 macro-F1 points** between a NEAR and a FAR window
+  inside one exporter regime; season and class mix also vary over that period.
+- Model rankings differ between the two exporters (**Kendall τ = 0.40**): random forest is
+  first on CICFlowMeter features and fourth on NetFlow-v2. Exploratory, and not significant
+  (exact two-sided p ≈ 0.48) — it shows model choice *could* depend on the exporter, not
+  that it does.
+- Repeated feature vectors reach **82%** of sampled flows in one corpus. Removing them
+  changes within-dataset scores by at most 2.6 points, while mean losses under shift are
+  10 to 18 points over time and 40 to 52 across networks.
 
 ## Install
 
@@ -68,8 +77,9 @@ redistributed here; cite the published paper instead.
 
 The split YAML files are normative: the prose in the paper describes them, but the files
 define the protocol. `netdrift/splits.py` rejects any configuration in which a window
-appears in two partitions, and the loaders expose no shuffled-split path for time-stamped
-corpora.
+appears in two partitions. The protocol forbids random splits where timestamps are
+available; the within-exporter and label experiments on the CIC files depart from that and
+split at random, which the paper discloses under Departures from the protocol.
 
 ## Reproducing the results
 
@@ -109,8 +119,10 @@ python run_transformer_baselines.py --axis E
 python run_verdict.py
 ```
 
-Every run writes a scorecard JSON, a deduplication report, and a significance table into
-`results/<axis>/`, so each number in the paper is recomputable from its own artifact.
+Every run writes a scorecard JSON and a deduplication report into `results/<axis>/`, and a
+significance table where tests were run — Axes T and X and the week-10 natural experiment
+have one; the exploratory exporter pair does not. Each number in the paper is recomputable
+from its own artifact.
 
 ## The scorecard
 
@@ -120,15 +132,16 @@ A submitted model receives exactly one row:
 {F1_iid, Δ_T, Δ_X, Δ_E, τ_E, TPR@op, base-rate provenance, train/infer cost}
 ```
 
-Reporting fewer than all three axes voids the scorecard. The per-axis profile *is* the
-result: the protocol forbids collapsing it into a single scalar, because the axes fail
-differently — Axis T degrades without reranking, Axes X and E rerank.
+A scorecard that reports fewer than three axes must be marked partial; three of the six
+scorecards in the paper are. The per-axis profile *is* the result: the protocol forbids
+collapsing it into a single scalar, because the axes can fail differently. In our runs
+Axis T degraded without reranking the three models tested, while Axes X and E reranked.
 
 ## Hygiene rules
 
 | Rule | Requirement |
 |---|---|
-| H1 | Exact and near-duplicate removal across split boundaries; dedup report is mandatory |
+| H1 | Exact duplicate removal across split boundaries; near-duplicates are estimated, not removed; dedup report is mandatory |
 | H2 | CIC-family corpora enter only in Engelen-corrected form |
 | H3 | No temporal snooping: transforms, feature selection, and tuning use train+val only |
 | H4 | Base rates preserved and disclosed with provenance (natural / sampled / unknown) |
@@ -147,7 +160,7 @@ protocol version it declares.
 
 ## Citation
 
-See `CITATION.cff`. The manuscript is under review; this README will carry the DOI once
+See `CITATION.cff`. The manuscript is in preparation; this README will carry the DOI once
 it is published. The paper's supplementary material is in `docs/`.
 
 ## License

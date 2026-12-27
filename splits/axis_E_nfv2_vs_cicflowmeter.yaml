@@ -2,7 +2,9 @@
 # Same underlying traffic through two feature pipelines:
 #   E1 = corrected CSE-CIC-IDS2018 (CICFlowMeter features, Engelen/LycoS labels)
 #   E2 = NF-CSE-CIC-IDS2018-v2    (NetFlow-v2 features, 45 cols)
-# STATUS: active. Requires the Engelen-corrected CSE-CIC-IDS2018 files; see data/README_DATASETS.md.
+# STATUS: RUN, exploratory. The corrected CIC files landed and this axis was run;
+# see results/axis_E/. The paper reports it as exploratory: the two representations
+# were sampled independently and individual flows were NOT matched.
 axis: E
 case: exporter_pair_cicflowmeter_vs_netflowv2
 traffic: CSE-CIC-IDS2018
@@ -10,7 +12,8 @@ representations:
   E1: {source: cic_corrected, exporter: CICFlowMeter, labels: corrected}
   E2: {source: nfv2, exporter: NetFlow-v2, labels: as_shipped}
 protocol:
-  directions:                      # via shared flow keys where recoverable; else representation-level
+  directions:                      # representation-level only. Flow-key matching is NOT implemented
+                                   # and was not performed; see the Axis E limits in the paper.
     - {train_on: E1, test_on: E2}
     - {train_on: E2, test_on: E1}
   rank_stability: kendall_tau      # tau(model_ranking(E1), model_ranking(E2))
