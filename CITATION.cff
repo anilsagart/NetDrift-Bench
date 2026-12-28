@@ -5,10 +5,10 @@ type: software
 authors:
   - family-names: "S"
     given-names: "Venkatesan"
-    affiliation: "Adhiyamaan College of Engineering (Autonomous)"
+    affiliation: "Adhiyamaan College of Engineering"
   - family-names: "T"
     given-names: "Anilsagar"
-    affiliation: "Adhiyamaan College of Engineering (Autonomous)"
+    affiliation: "Adhiyamaan College of Engineering"
 repository-code: "https://github.com/anilsagart/NetDrift-Bench"
 license: MIT
 version: "0.2"
